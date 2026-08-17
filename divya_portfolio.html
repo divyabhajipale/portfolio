@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Bhajipale | Cybersecurity Professional</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #00d9ff;
+            --accent-hover: #00b8cc;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --card-border: rgba(0, 217, 255, 0.2);
+            --gradient: linear-gradient(135deg, #00d9ff 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(180deg, var(--primary) 0%, #1a1f35 50%, var(--primary) 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Animated background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Header */
+        header {
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        header .subtitle {
+            font-size: 1.25em;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-hover);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            margin: 70px auto;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.5px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            margin-top: 40px;
+        }
+
+        .about-text {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+
+        .about-text:hover {
+            border-color: rgba(0, 217, 255, 0.4);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-card:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.95);
+            transform: translateY(-5px);
+        }
+
+        .info-card strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            backdrop-filter: blur(10px);
+            padding: 28px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.95);
+            transform: translateY(-8px);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 10px 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 24px;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+        }
+
+        .skill-list li:hover {
+            color: var(--accent);
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.3em;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .cert-card {
+            backdrop-filter: blur(10px);
+            padding: 26px;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, transparent 100%);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.95);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
+        }
+
+        .cert-card:hover::after {
+            opacity: 1;
+        }
+
+        .cert-card h3 {
+            color: var(--accent);
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .cert-card p {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            margin: 8px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .cert-card p::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Goals Section */
+        .goal-box {
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            background: var(--card-bg);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .goal-box h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .goal-box p {
+            color: var(--text-secondary);
+            font-size: 1em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .tag {
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            font-weight: 500;
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header .subtitle {
+                font-size: 1.05em;
+            }
+
+            section h2 {
+                font-size: 1.7em;
+            }
+
+            .contact-info {
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .skills-grid,
+            .cert-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        /* Scroll animation support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <header>
+            <div class="hero-content">
+                <h1>Divya Bhajipale</h1>
+                <div class="subtitle">Cybersecurity Student | BVOC Cyber Security</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:divya@gmail.com">divya@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+91 956234842</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Nagpur, Maharashtra</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- About -->
+            <section>
+                <h2>About</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        Dedicated cybersecurity student with a passion for protecting digital infrastructure and staying ahead of emerging threats. Driven by the goal of gaining practical experience while continuously enhancing my technical expertise in identifying and preventing security vulnerabilities.
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <strong>📚 Education</strong>
+                            <p>BVOC Cyber Security</p>
+                        </div>
+                        <div class="info-card">
+                            <strong>🎂 Date of Birth</strong>
+                            <p>23rd May 2007</p>
+                        </div>
+                        <div class="info-card">
+                            <strong>📍 Location</strong>
+                            <p>Chinchbhavan, Wardha Road, Nagpur</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>🔒 Security & Networking</h3>
+                        <ul class="skill-list">
+                            <li>Fundamentals of Cyber Security</li>
+                            <li>Basic Networking</li>
+                            <li>Network Security Concepts</li>
+                            <li>Threat Identification</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🌐 Web Development</h3>
+                        <ul class="skill-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>Web Security Basics</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>💾 Database & Tools</h3>
+                        <ul class="skill-list">
+                            <li>SQL / DBMS</li>
+                            <li>MS Office Suite</li>
+                            <li>Data Analysis</li>
+                            <li>System Administration</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Soft Skills -->
+            <section>
+                <h2>Soft Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>💼 Professional Competencies</h3>
+                        <ul class="skill-list">
+                            <li>Leadership & Decision Making</li>
+                            <li>Teamwork & Collaboration</li>
+                            <li>Technical Presentation Skills</li>
+                            <li>Problem-Solving & Analysis</li>
+                            <li>Self-Reliance & Independence</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section>
+                <h2>Certifications & Courses</h2>
+                <div class="cert-grid">
+                    <div class="cert-card">
+                        <h3>NASSCOM</h3>
+                        <p>Junior Software Developer - Version 4.0</p>
+                        <p>Web Developer - Version 3.0</p>
+                    </div>
+                    <div class="cert-card">
+                        <h3>NPTEL</h3>
+                        <p>Cyber Security and Privacy</p>
+                    </div>
+                    <div class="cert-card">
+                        <h3>AI & Productivity</h3>
+                        <p>Digital Productivity with AI</p>
+                    </div>
+                    <div class="cert-card">
+                        <h3>Deloitte</h3>
+                        <p>Cyber Job Simulation</p>
+                    </div>
+                    <div class="cert-card">
+                        <h3>Cisco</h3>
+                        <p>Networking Academy - Introduction to Cybersecurity</p>
+                    </div>
+                    <div class="cert-card">
+                        <h3>Forage</h3>
+                        <p>Cybersecurity Analyst Job Simulation</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals -->
+            <section>
+                <h2>Career Goals</h2>
+                <div class="goal-box">
+                    <h4>Primary Objective</h4>
+                    <p>To gain practical experience in cybersecurity, enhance my technical skills, and develop expertise in identifying and preventing security threats in a professional environment. Committed to continuous learning and staying updated with industry best practices.</p>
+                </div>
+
+                <h3 style="color: var(--text-primary); margin-top: 45px; margin-bottom: 20px; font-size: 1.5em; font-weight: 600;">Preferred Internship Areas</h3>
+                <div class="tags-container">
+                    <span class="tag">🔒 Cybersecurity</span>
+                    <span class="tag">📊 Data Analytics</span>
+                    <span class="tag">💻 Web Development</span>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Divya Bhajipale</strong></p>
+            <p>Aspiring Cybersecurity Professional | Digital Security Enthusiast</p>
+            <p style="margin-top: 15px; opacity: 0.7;">© 2024 | Crafted with focus on cybersecurity excellence</p>
+        </footer>
+    </div>
+</body>
+</html>
